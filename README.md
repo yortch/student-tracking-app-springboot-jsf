@@ -7,14 +7,16 @@ Before you begin, ensure you have met the following requirements:
 * Java Development Kit (JDK) 8 or higher
 * Apache Maven (for building the Spring Boot project)
 * JavaServer Faces (JSF) Setup (configured in your IDE)
-* Database Server (e.g., MySQL) (if not using H2)
-* Postman (optional, for API testing)
 
 # Database Setup
-To set up the database, you must first create it using the provided SQL file:
+**No database setup required!** This application uses an **H2 in-memory database** that is automatically initialized when the application starts.
 
-1. Locate the `student_tracker_db.sql` file in the project folder.
-2. Run the SQL script in your database management system to create the necessary tables and data.
+* The database schema and initial data are loaded automatically from `schema.sql` and `data.sql` files
+* All sample data is pre-loaded on startup
+* The H2 console is available at: **http://localhost:8080/h2-console**
+  * JDBC URL: `jdbc:h2:mem:student_tracker`
+  * Username: `sa`
+  * Password: (leave blank)
 
 # Getting Started
 
@@ -28,29 +30,23 @@ To set up the database, you must first create it using the provided SQL file:
 2. Navigate to the Project Directory
 
    ``` bash
-       git clone https://github.com/AbuZanouneh/student-tracking-app-springboot-jsf.git
+       cd student-tracking-app-springboot-jsf
    
-3. Add or replace the following lines in the src/main/resources/application.properties file with your MySQL credentials:
+3. Build and Run the Application
 
-    ``` java
-        # MySQL Database Configuration
-        spring.application.name=employee-management
-        spring.datasource.url=jdbc:mysql://localhost:3306/student_tracker?useSSL=false&serverTimezone=UTC
-        spring.datasource.username=your_mysql_username
-        spring.datasource.password=your_mysql_password
-        # spring.jpa.hibernate.ddl-auto=update
-        spring.jpa.show-sql=true
+   ``` bash
+       mvn spring-boot:run
 
-4. Running the Application
+4. Access the Application
    
-You can access it at the following -- URL: http://localhost:8080/ui/home.xhtml
+You can access it at the following URL: **http://localhost:8080/ui/home.xhtml**
 
 5. Login Credentials
 
 To access the system, use the following credentials:
 
-- ** Username: admin ** 
-- ** Password: admin123 ** 
+- **Username: admin** 
+- **Password: admin123** 
 
 # Technologies Used
   * Backend:
@@ -59,12 +55,13 @@ To access the system, use the following credentials:
      * Spring Security
      * Maven
      * JavaServer Faces (JSF)
-     * MySQL (Optional)
+     * H2 In-Memory Database
   * Frontend:
      * JavaServer Faces (JSF)
      * Bootstrap 
   * Others:
-     * Git (Optional)
-     * Postman (Optional)
+     * Git
 
 ## Feel free to explore the application!
+
+**Note:** Since this application uses an in-memory database, all data will be reset when the application restarts. This is perfect for development and testing purposes!
